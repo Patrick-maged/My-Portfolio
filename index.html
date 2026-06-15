@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Patrick Maged — Data Science & ML</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── TOKENS ── */
+    :root {
+      --bg:        #0B0F1A;
+      --surface:   #111827;
+      --border:    #1E2D40;
+      --accent:    #00C2FF;
+      --accent2:   #7B61FF;
+      --text:      #E8EDF5;
+      --muted:     #6B7C93;
+      --mono:      'Space Mono', monospace;
+      --sans:      'Space Grotesk', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ── GRID CANVAS ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 60px 60px;
+      opacity: 0.35;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.1rem 4rem;
+      background: rgba(11, 15, 26, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: var(--mono);
+      font-size: 0.9rem;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ── SECTIONS ── */
+    section {
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 7rem 2rem;
+    }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-top: 9rem;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--accent);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-name {
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      font-weight: 700;
+      line-height: 1.0;
+      letter-spacing: -0.03em;
+      margin-bottom: 1rem;
+    }
+
+    .hero-name span {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-tagline {
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      color: var(--muted);
+      max-width: 520px;
+      margin-bottom: 3rem;
+      font-weight: 300;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 3rem;
+      flex-wrap: wrap;
+      margin-bottom: 3rem;
+    }
+
+    .stat {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stat-val {
+      font-family: var(--mono);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-top: 0.25rem;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.75rem;
+      border-radius: 4px;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--bg);
+    }
+
+    .btn-primary:hover {
+      background: #33CFFF;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* ── SECTION HEADERS ── */
+    .section-label {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--accent);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 3.5rem;
+      line-height: 1.1;
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 0 2rem;
+    }
+
+    /* ── ABOUT ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .about-text p {
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+      font-size: 1.05rem;
+      font-weight: 300;
+    }
+
+    .about-text p strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .skills-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .skill-category {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.25rem 1.5rem;
+    }
+
+    .skill-cat-title {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--accent);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tag {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: 0.2rem 0.6rem;
+    }
+
+    /* ── RESEARCH ── */
+    .research-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .research-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2rem 2.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .research-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px;
+      height: 100%;
+      background: linear-gradient(180deg, var(--accent), var(--accent2));
+    }
+
+    .research-card:hover {
+      border-color: var(--accent);
+      transform: translateX(4px);
+    }
+
+    .research-meta {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .research-year {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+    }
+
+    .research-badge {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      background: rgba(0,194,255,0.08);
+      border: 1px solid rgba(0,194,255,0.2);
+      color: var(--accent);
+      padding: 0.15rem 0.6rem;
+      border-radius: 2px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .research-title {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+      line-height: 1.35;
+    }
+
+    .research-highlights {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .research-highlights li {
+      font-size: 0.88rem;
+      color: var(--muted);
+      padding-left: 1.25rem;
+      position: relative;
+    }
+
+    .research-highlights li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--accent2);
+      font-size: 0.75rem;
+    }
+
+    /* ── EXPERIENCE ── */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      position: relative;
+      padding-left: 2rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 8px;
+      bottom: 8px;
+      width: 1px;
+      background: linear-gradient(180deg, var(--accent), transparent);
+    }
+
+    .timeline-item {
+      position: relative;
+      padding: 0 0 3rem 2.5rem;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -5px;
+      top: 8px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px rgba(0,194,255,0.15);
+    }
+
+    .timeline-period {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      margin-bottom: 0.4rem;
+    }
+
+    .timeline-role {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+    }
+
+    .timeline-org {
+      font-size: 0.9rem;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 0.75rem;
+    }
+
+    .timeline-desc {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .timeline-desc li {
+      font-size: 0.88rem;
+      color: var(--muted);
+      padding-left: 1.1rem;
+      position: relative;
+    }
+
+    .timeline-desc li::before {
+      content: '·';
+      position: absolute;
+      left: 0;
+      color: var(--accent2);
+    }
+
+    /* ── PROJECTS ── */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.75rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .project-card:hover {
+      border-color: var(--accent2);
+      transform: translateY(-4px);
+    }
+
+    .project-icon {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .project-name {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .project-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+      line-height: 1.6;
+    }
+
+    .project-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    /* ── COMPETITION ── */
+    .competition-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2rem 2.5rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 2rem;
+    }
+
+    .comp-rank {
+      font-family: var(--mono);
+      font-size: 3.5rem;
+      font-weight: 700;
+      line-height: 1;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      white-space: nowrap;
+    }
+
+    .comp-detail h3 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    .comp-detail p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* ── CONTACT ── */
+    #contact {
+      padding-bottom: 10rem;
+    }
+
+    .contact-inner {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .contact-inner .section-label,
+    .contact-inner .section-title {
+      text-align: center;
+    }
+
+    .contact-inner p {
+      color: var(--muted);
+      margin-bottom: 2.5rem;
+      font-size: 1.05rem;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 2rem;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+
+    /* ── SCROLL ANIMATIONS ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 1.5rem; }
+      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .hero-stats { gap: 1.75rem; }
+      .competition-block { flex-direction: column; gap: 1rem; }
+    }
+
+    @media (max-width: 500px) {
+      .nav-links { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">patrick.maged_</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-eyebrow">// Cairo, Egypt · CS @ UPEI</div>
+    <h1 class="hero-name">Patrick<br /><span>Maged.</span></h1>
+    <p class="hero-tagline">Data Science & Machine Learning engineer who ships research-grade models and turns messy data into clear decisions.</p>
+
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-val">4.15</span>
+        <span class="stat-label">GPA / 4.30</span>
+      </div>
+      <div class="stat">
+        <span class="stat-val">2</span>
+        <span class="stat-label">IEEE Papers</span>
+      </div>
+      <div class="stat">
+        <span class="stat-val">Top 15%</span>
+        <span class="stat-label">ECPC 2025</span>
+      </div>
+      <div class="stat">
+        <span class="stat-val">0.838</span>
+        <span class="stat-label">Best AUC-ROC</span>
+      </div>
+    </div>
+
+    <div class="hero-cta">
+      <a href="#research" class="btn btn-primary">View Research</a>
+      <a href="mailto:Patrickgergis47@gmail.com" class="btn btn-outline">Get in Touch</a>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-label">// 01 — About</div>
+    <h2 class="section-title">The person behind<br />the models.</h2>
+
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>I'm a third-year CS student at the University of Prince Edward Island (Cairo Campus), specialising in <strong>Data Science and Machine Learning</strong>. I've been on the Dean's Honours List for three consecutive years.</p>
+        <p>My work spans the full pipeline — from raw EDA and feature engineering to tuning ensembles and deploying production-ready models. I recently interned at <strong>Banque Misr</strong>, where I built a loan eligibility classifier and automated monthly reporting pipelines.</p>
+        <p>Outside of data, I <strong>founded and lead the university's Coding Club</strong>, preparing members for the ECPC, and I ranked <strong>32nd out of 220 teams</strong> myself in 2025.</p>
+        <p>I care about work that's rigorous — leakage-free pipelines, proper CV, statistical diagnostics — and work that can be understood by a non-technical audience.</p>
+      </div>
+
+      <div class="skills-grid reveal">
+        <div class="skill-category">
+          <div class="skill-cat-title">ML & Data Science</div>
+          <div class="skill-tags">
+            <span class="tag">XGBoost</span>
+            <span class="tag">Scikit-learn</span>
+            <span class="tag">TensorFlow/Keras</span>
+            <span class="tag">SMOTE</span>
+            <span class="tag">Lasso/Ridge</span>
+            <span class="tag">PCA</span>
+            <span class="tag">GridSearchCV</span>
+          </div>
+        </div>
+        <div class="skill-category">
+          <div class="skill-cat-title">Languages</div>
+          <div class="skill-tags">
+            <span class="tag">Python</span>
+            <span class="tag">SQL</span>
+            <span class="tag">C++</span>
+            <span class="tag">R</span>
+            <span class="tag">Java</span>
+          </div>
+        </div>
+        <div class="skill-category">
+          <div class="skill-cat-title">Libraries</div>
+          <div class="skill-tags">
+            <span class="tag">Pandas</span>
+            <span class="tag">NumPy</span>
+            <span class="tag">Seaborn</span>
+            <span class="tag">Matplotlib</span>
+            <span class="tag">statsmodels</span>
+            <span class="tag">SciPy</span>
+          </div>
+        </div>
+        <div class="skill-category">
+          <div class="skill-cat-title">Tools</div>
+          <div class="skill-tags">
+            <span class="tag">Power BI</span>
+            <span class="tag">Git</span>
+            <span class="tag">Jupyter</span>
+            <span class="tag">PostgreSQL</span>
+            <span class="tag">MySQL</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- RESEARCH -->
+  <section id="research">
+    <div class="section-label">// 02 — Research</div>
+    <h2 class="section-title">Published work.</h2>
+
+    <div class="research-list">
+
+      <div class="research-card reveal">
+        <div class="research-meta">
+          <span class="research-year">2025</span>
+          <span class="research-badge">IEEE Format</span>
+        </div>
+        <h3 class="research-title">Comparative Study of Machine Learning and Deep Learning Models for Diabetes Prediction</h3>
+        <ul class="research-highlights">
+          <li>XGBoost (GridSearchCV, 64 combos, 5-fold CV) vs. 4-layer MLP (48,129 params) on Pima Indians dataset</li>
+          <li>XGBoost achieved 77% accuracy & AUC-ROC 0.838 — beat the latest published benchmark (Keles et al., 2025: 75.76% / 0.821)</li>
+          <li>Engineered 3 domain features; resolved 49% missing insulin values via leakage-free SMOTE pipeline</li>
+        </ul>
+      </div>
+
+      <div class="research-card reveal">
+        <div class="research-meta">
+          <span class="research-year">2025</span>
+          <span class="research-badge">IEEE Format</span>
+        </div>
+        <h3 class="research-title">Predicting Concrete Compressive Strength: A Comparative Data Science Study</h3>
+        <ul class="research-highlights">
+          <li>Lasso-regularised degree-3 polynomial regression on UCI Concrete dataset (1,030 samples, 8 features)</li>
+          <li>Test R² = 0.911 & RMSE = 5.15 MPa — rivals Yeh's original ANN baseline (R² = 0.913) using only linear methods</li>
+          <li>Full statistical diagnostics: VIF, Breusch-Pagan, Isolation Forest, 5-fold CV hyperparameter tuning</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="section-label">// 03 — Experience</div>
+    <h2 class="section-title">Where I've worked.</h2>
+
+    <div class="timeline">
+
+      <div class="timeline-item reveal">
+        <div class="timeline-period">Jun 2025 – Sep 2025</div>
+        <div class="timeline-role">Data Science Intern</div>
+        <div class="timeline-org">Banque Misr</div>
+        <ul class="timeline-desc">
+          <li>Built a Logistic Regression model for loan eligibility; resolved class imbalance with targeted imputation and log-transformation</li>
+          <li>End-to-end EDA surfacing a statistically significant correlation between education level and loan approval rate</li>
+          <li>Automated monthly data-cleaning pipelines in Python (Pandas + NumPy), cutting manual preprocessing time</li>
+          <li>Collaborated on Power BI dashboards for non-technical stakeholders across business units</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-period">Oct 2024 – Present</div>
+        <div class="timeline-role">Founder & President, Coding Club</div>
+        <div class="timeline-org">University of Prince Edward Island, Cairo</div>
+        <ul class="timeline-desc">
+          <li>Built the club from scratch; structured training tracks for the Egyptian Collegiate Programming Contest (ECPC)</li>
+          <li>Coordinated workshops, guest sessions, and cross-major initiatives for a growing member base</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-period">Nov 2024 – May 2025</div>
+        <div class="timeline-role">Mathematics Tutor</div>
+        <div class="timeline-org">Math Center, Universities of Canada, Cairo</div>
+        <ul class="timeline-desc">
+          <li>One-on-one and small-group tutoring across multiple mathematics courses; adapted plans to individual learning gaps</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-period">Feb 2025 – Apr 2025</div>
+        <div class="timeline-role">Employer Relations Intern</div>
+        <div class="timeline-org">Career Center, Universities of Canada, Cairo</div>
+        <ul class="timeline-desc">
+          <li>Managed 5+ CS employer accounts; conducted outreach to expand the employer database</li>
+          <li>Assisted in organising career fairs and networking events</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="section-label">// 04 — Projects</div>
+    <h2 class="section-title">Exploration work.</h2>
+
+    <!-- Competition highlight -->
+    <div class="competition-block reveal" style="margin-bottom: 3rem;">
+      <div class="comp-rank">#32</div>
+      <div class="comp-detail">
+        <h3>Egyptian Collegiate Programming Contest (ECPC) — Aug 2025</h3>
+        <p>Ranked 32nd out of 220 university teams (top ~15%). Solved 3 of 8 algorithmic problems under contest conditions in C++.</p>
+      </div>
+    </div>
+
+    <div class="projects-grid">
+
+      <div class="project-card reveal">
+        <div class="project-icon">📺</div>
+        <div class="project-name">Netflix Content Strategy EDA</div>
+        <p class="project-desc">Cleaned and analysed the full Netflix titles dataset — release cycles, country production trends, and average movie duration across 8,000+ titles.</p>
+        <div class="project-stack">
+          <span class="tag">Python</span>
+          <span class="tag">Pandas</span>
+          <span class="tag">Matplotlib</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-icon">🏗️</div>
+        <div class="project-name">Building Permits & Urban Dev Analysis</div>
+        <p class="project-desc">Processed a large-scale municipal dataset (35+ variables); handled high-cardinality categoricals and built Linear Regression to impute revised construction costs.</p>
+        <div class="project-stack">
+          <span class="tag">Python</span>
+          <span class="tag">Pandas</span>
+          <span class="tag">Scikit-learn</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-icon">💳</div>
+        <div class="project-name">Fintech Lending EDA</div>
+        <p class="project-desc">Detected income outliers via z-score and IQR methods, visualised distributions on log scale, and surfaced patterns in borrower risk profiles.</p>
+        <div class="project-stack">
+          <span class="tag">Python</span>
+          <span class="tag">Pandas</span>
+          <span class="tag">Seaborn</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-inner">
+      <div class="section-label">// 05 — Contact</div>
+      <h2 class="section-title">Let's build something.</h2>
+      <p>I'm open to internship opportunities, research collaborations, and interesting data problems. Drop me a line.</p>
+
+      <div class="contact-links">
+        <a href="mailto:Patrickgergis47@gmail.com" class="btn btn-primary">
+          ✉ Email Me
+        </a>
+        <a href="https://linkedin.com" target="_blank" rel="noopener" class="btn btn-outline">
+          LinkedIn
+        </a>
+        <a href="https://github.com" target="_blank" rel="noopener" class="btn btn-outline">
+          GitHub
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Built by Patrick Maged · Cairo, Egypt · 2026
+  </footer>
+
+  <!-- SCROLL REVEAL -->
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
