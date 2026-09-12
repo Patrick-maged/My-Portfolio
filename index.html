@@ -74,6 +74,7 @@
 
     .nav-links {
       display: flex;
+      align-items: center;
       gap: 2.5rem;
       list-style: none;
     }
@@ -88,6 +89,21 @@
     }
 
     .nav-links a:hover { color: var(--accent); }
+
+    .nav-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-icon svg {
+      width: 18px;
+      height: 18px;
+      fill: var(--muted);
+      transition: fill 0.2s;
+    }
+
+    .nav-icon:hover svg { fill: var(--accent); }
 
     /* ── SECTIONS ── */
     section {
@@ -360,6 +376,7 @@
       display: flex;
       flex-direction: column;
       gap: 0.4rem;
+      margin-bottom: 1rem;
     }
 
     .research-highlights li {
@@ -376,6 +393,19 @@
       color: var(--accent2);
       font-size: 0.75rem;
     }
+
+    .research-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--accent);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s;
+    }
+
+    .research-link:hover { border-color: var(--accent); }
 
     /* ── EXPERIENCE ── */
     .timeline {
@@ -468,6 +498,8 @@
       border-radius: 8px;
       padding: 1.75rem;
       transition: border-color 0.2s, transform 0.2s;
+      display: flex;
+      flex-direction: column;
     }
 
     .project-card:hover {
@@ -491,13 +523,29 @@
       color: var(--muted);
       margin-bottom: 1.25rem;
       line-height: 1.6;
+      flex-grow: 1;
     }
 
     .project-stack {
       display: flex;
       flex-wrap: wrap;
       gap: 0.4rem;
+      margin-bottom: 1rem;
     }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--accent);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s;
+      margin-top: auto;
+    }
+
+    .project-link:hover { border-color: var(--accent); }
 
     /* ── COMPETITION ── */
     .competition-block {
@@ -597,7 +645,7 @@
     }
 
     @media (max-width: 500px) {
-      .nav-links { display: none; }
+      .nav-links a:not(.nav-icon) { display: none; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -616,6 +664,16 @@
       <li><a href="#experience">Experience</a></li>
       <li><a href="#projects">Projects</a></li>
       <li><a href="#contact">Contact</a></li>
+      <li>
+        <a href="https://github.com/Patrick-maged" target="_blank" rel="noopener" class="nav-icon" aria-label="GitHub">
+          <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.linkedin.com/in/patrick-gergis-a607352aa/" target="_blank" rel="noopener" class="nav-icon" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        </a>
+      </li>
     </ul>
   </nav>
 
@@ -647,6 +705,8 @@
     <div class="hero-cta">
       <a href="#research" class="btn btn-primary">View Research</a>
       <a href="mailto:Patrickgergis47@gmail.com" class="btn btn-outline">Get in Touch</a>
+      <a href="https://github.com/Patrick-maged" target="_blank" rel="noopener" class="btn btn-outline">GitHub</a>
+      <a href="https://www.linkedin.com/in/patrick-gergis-a607352aa/" target="_blank" rel="noopener" class="btn btn-outline">LinkedIn</a>
     </div>
   </section>
 
@@ -660,7 +720,7 @@
     <div class="about-grid">
       <div class="about-text reveal">
         <p>I'm a third-year CS student at the University of Prince Edward Island (Cairo Campus), specialising in <strong>Data Science and Machine Learning</strong>. I've been on the Dean's Honours List for three consecutive years.</p>
-        <p>My work spans the full pipeline — from raw EDA and feature engineering to tuning ensembles and deploying production-ready models. I recently interned at <strong>Banque Misr</strong>, where I built a loan eligibility classifier and automated monthly reporting pipelines.</p>
+        <p>My work spans the full pipeline — from raw EDA and feature engineering to tuning ensembles and deploying production-ready models. I recently interned at <strong>Banque Misr</strong>, where I built a loan eligibility classifier and automated monthly reporting pipelines, and at <strong>HITS Solutions</strong>, where I built a multi-agent email assistant with retrieval-augmented generation and persistent agent memory.</p>
         <p>Outside of data, I <strong>founded and lead the university's Coding Club</strong>, preparing members for the ECPC, and I ranked <strong>32nd out of 220 teams</strong> myself in 2025.</p>
         <p>I care about work that's rigorous — leakage-free pipelines, proper CV, statistical diagnostics — and work that can be understood by a non-technical audience.</p>
       </div>
@@ -676,6 +736,25 @@
             <span class="tag">Lasso/Ridge</span>
             <span class="tag">PCA</span>
             <span class="tag">GridSearchCV</span>
+          </div>
+        </div>
+        <div class="skill-category">
+          <div class="skill-cat-title">AI / LLM & Retrieval</div>
+          <div class="skill-tags">
+            <span class="tag">RAG</span>
+            <span class="tag">FAISS</span>
+            <span class="tag">LangGraph</span>
+            <span class="tag">LangChain</span>
+            <span class="tag">Agent Memory</span>
+          </div>
+        </div>
+        <div class="skill-category">
+          <div class="skill-cat-title">Computer Vision</div>
+          <div class="skill-tags">
+            <span class="tag">YOLOv8</span>
+            <span class="tag">DeepSORT</span>
+            <span class="tag">MediaPipe</span>
+            <span class="tag">OpenCV</span>
           </div>
         </div>
         <div class="skill-category">
@@ -733,6 +812,7 @@
           <li>XGBoost achieved 77% accuracy & AUC-ROC 0.838 — beat the latest published benchmark (Keles et al., 2025: 75.76% / 0.821)</li>
           <li>Engineered 3 domain features; resolved 49% missing insulin values via leakage-free SMOTE pipeline</li>
         </ul>
+        <a href="https://github.com/Patrick-maged/diabetes-prediction-ml" target="_blank" rel="noopener" class="research-link">↗ View Code</a>
       </div>
 
       <div class="research-card reveal">
@@ -761,6 +841,18 @@
     <div class="timeline">
 
       <div class="timeline-item reveal">
+        <div class="timeline-period">Aug 2026</div>
+        <div class="timeline-role">AI Intern</div>
+        <div class="timeline-org">HITS Solutions</div>
+        <ul class="timeline-desc">
+          <li>Built a multi-agent email assistant using LangGraph: a triage agent classifies incoming emails and a response agent drafts replies</li>
+          <li>Implemented a RAG component so drafted replies are grounded in relevant context rather than generated from the prompt alone</li>
+          <li>Applied agent memory concepts — semantic vs. episodic memory — with local embeddings and a persistent memory store</li>
+          <li>Designed a deliberate safety constraint: Gmail integration scoped to draft-only via OAuth plus a second code-level check, so the agent can never autonomously send an email</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item reveal">
         <div class="timeline-period">Jun 2025 – Sep 2025</div>
         <div class="timeline-role">Data Science Intern</div>
         <div class="timeline-org">Banque Misr</div>
@@ -783,21 +875,12 @@
       </div>
 
       <div class="timeline-item reveal">
-        <div class="timeline-period">Nov 2024 – May 2025</div>
-        <div class="timeline-role">Mathematics Tutor</div>
-        <div class="timeline-org">Math Center, Universities of Canada, Cairo</div>
+        <div class="timeline-period">Nov 2024 – Apr 2025</div>
+        <div class="timeline-role">Employer Relations Intern & Mathematics Tutor</div>
+        <div class="timeline-org">Universities of Canada, Cairo</div>
         <ul class="timeline-desc">
-          <li>One-on-one and small-group tutoring across multiple mathematics courses; adapted plans to individual learning gaps</li>
-        </ul>
-      </div>
-
-      <div class="timeline-item reveal">
-        <div class="timeline-period">Feb 2025 – Apr 2025</div>
-        <div class="timeline-role">Employer Relations Intern</div>
-        <div class="timeline-org">Career Center, Universities of Canada, Cairo</div>
-        <ul class="timeline-desc">
-          <li>Managed 5+ CS employer accounts; conducted outreach to expand the employer database</li>
-          <li>Assisted in organising career fairs and networking events</li>
+          <li>Managed 5+ CS employer accounts for the Career Center; assisted in organising career fairs and networking events</li>
+          <li>Delivered one-on-one and small-group mathematics tutoring, adapting to individual learning gaps</li>
         </ul>
       </div>
 
@@ -823,13 +906,73 @@
     <div class="projects-grid">
 
       <div class="project-card reveal">
-        <div class="project-icon">📺</div>
-        <div class="project-name">Netflix Content Strategy EDA</div>
-        <p class="project-desc">Cleaned and analysed the full Netflix titles dataset — release cycles, country production trends, and average movie duration across 8,000+ titles.</p>
+        <div class="project-icon">🎥</div>
+        <div class="project-name">Worker Activity Monitor</div>
+        <p class="project-desc">Real-time activity classifier (working / on phone / idle / away) from a webcam feed using YOLOv8 detection, DeepSORT multi-person tracking, and a head-pose heuristic to cut false positives. Privacy-by-design: logs only timestamps and labels, never video.</p>
+        <div class="project-stack">
+          <span class="tag">YOLOv8</span>
+          <span class="tag">DeepSORT</span>
+          <span class="tag">MediaPipe</span>
+          <span class="tag">Streamlit</span>
+        </div>
+        <a href="https://github.com/Patrick-maged/worker-activity-monitor" target="_blank" rel="noopener" class="project-link">↗ View on GitHub</a>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-icon">✉️</div>
+        <div class="project-name">AI Email Assistant</div>
+        <p class="project-desc">Multi-agent system (LangGraph): a triage router classifies unread emails, then a ReAct-style agent drafts RAG-grounded replies with tool calls for Gmail drafts and calendar checks. Persistent semantic + episodic memory via local embeddings. Draft-only Gmail access, enforced at the OAuth scope and code level.</p>
+        <div class="project-stack">
+          <span class="tag">LangGraph</span>
+          <span class="tag">RAG</span>
+          <span class="tag">Agent Memory</span>
+        </div>
+        <a href="https://github.com/Patrick-maged/email-assistant-agent" target="_blank" rel="noopener" class="project-link">↗ View on GitHub</a>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-icon">🩺</div>
+        <div class="project-name">Diabetes Prediction — IEEE Paper</div>
+        <p class="project-desc">XGBoost vs. a 4-layer MLP on the Pima Indians dataset. XGBoost reached 77% accuracy and 0.838 AUC-ROC, beating the latest published benchmark, on a fully leakage-free SMOTE pipeline.</p>
+        <div class="project-stack">
+          <span class="tag">XGBoost</span>
+          <span class="tag">SMOTE</span>
+          <span class="tag">GridSearchCV</span>
+        </div>
+        <a href="https://github.com/Patrick-maged/diabetes-prediction-ml" target="_blank" rel="noopener" class="project-link">↗ View on GitHub</a>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-icon">🔎</div>
+        <div class="project-name">Local RAG Pipeline</div>
+        <p class="project-desc">From-scratch retrieval-augmented generation pipeline: chunked a text corpus, embedded it locally with sentence-transformers, indexed with FAISS, and grounded LLM responses via OpenRouter with a fallback to normal conversation.</p>
+        <div class="project-stack">
+          <span class="tag">FAISS</span>
+          <span class="tag">Sentence Transformers</span>
+          <span class="tag">OpenRouter</span>
+        </div>
+        <a href="https://github.com/Patrick-maged/Rag-pipeline" target="_blank" rel="noopener" class="project-link">↗ View on GitHub</a>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-icon">🏦</div>
+        <div class="project-name">Loan Approval Prediction</div>
+        <p class="project-desc">End-to-end pipeline diagnosing MCAR vs. MAR missingness per column, IQR-based outlier capping, and correlation metrics chosen per variable-type pairing. Logistic regression reached ~89% recall and ~84% precision on the approved class.</p>
+        <div class="project-stack">
+          <span class="tag">Logistic Regression</span>
+          <span class="tag">Pandas</span>
+        </div>
+        <a href="https://github.com/Patrick-maged/loan-approval-prediction" target="_blank" rel="noopener" class="project-link">↗ View on GitHub</a>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-icon">💳</div>
+        <div class="project-name">Fintech Lending EDA</div>
+        <p class="project-desc">Detected income outliers via z-score and IQR methods in combination, visualised distributions on log scale, engineered an affordability feature, and surfaced state-level lending patterns across 27,030 rows.</p>
         <div class="project-stack">
           <span class="tag">Python</span>
           <span class="tag">Pandas</span>
-          <span class="tag">Matplotlib</span>
+          <span class="tag">Seaborn</span>
         </div>
       </div>
 
@@ -845,13 +988,13 @@
       </div>
 
       <div class="project-card reveal">
-        <div class="project-icon">💳</div>
-        <div class="project-name">Fintech Lending EDA</div>
-        <p class="project-desc">Detected income outliers via z-score and IQR methods, visualised distributions on log scale, and surfaced patterns in borrower risk profiles.</p>
+        <div class="project-icon">📺</div>
+        <div class="project-name">Netflix Content Strategy EDA</div>
+        <p class="project-desc">Cleaned and analysed the full Netflix titles dataset — release cycles, country production trends, and average movie duration across 8,000+ titles.</p>
         <div class="project-stack">
           <span class="tag">Python</span>
           <span class="tag">Pandas</span>
-          <span class="tag">Seaborn</span>
+          <span class="tag">Matplotlib</span>
         </div>
       </div>
 
@@ -871,10 +1014,10 @@
         <a href="mailto:Patrickgergis47@gmail.com" class="btn btn-primary">
           ✉ Email Me
         </a>
-        <a href="https://linkedin.com" target="_blank" rel="noopener" class="btn btn-outline">
+        <a href="https://www.linkedin.com/in/patrick-gergis-a607352aa/" target="_blank" rel="noopener" class="btn btn-outline">
           LinkedIn
         </a>
-        <a href="https://github.com" target="_blank" rel="noopener" class="btn btn-outline">
+        <a href="https://github.com/Patrick-maged" target="_blank" rel="noopener" class="btn btn-outline">
           GitHub
         </a>
       </div>
